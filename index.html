@@ -5,150 +5,244 @@
   &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
   &lt;title&gt;Guidewire Learning Hub&lt;/title&gt;
   &lt;style&gt;
-:root {
-  --navy: #0a1628;
-  --navy-light: #132240;
-  --teal: #0d9488;
-  --teal-dark: #0f766e;
-  --teal-light: #14b8a6;
-  --white: #ffffff;
-  --gray-50: #f9fafb;
-  --gray-100: #f3f4f6;
-  --gray-200: #e5e7eb;
-  --gray-300: #d1d5db;
-  --gray-500: #6b7280;
-  --gray-600: #4b5563;
-  --gray-700: #374151;
-  --gray-800: #1f2937;
-  --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
-}
-
-body {
-  font-family: sans-serif;
-  background-color: var(--gray-100);
-  color: var(--gray-800);
-  margin: 20px;
-}
-
-h1 {
-  color: var(--navy);
-  text-align: center;
-}
-
-.container {
-  max-width: 800px;
-  margin: 20px auto;
-  padding: 20px;
-  background-color: var(--white);
-  border-radius: 8px;
-  box-shadow: var(--shadow);
-}
-
-.section {
-  margin-bottom: 30px;
-}
-
-h2 {
-  color: var(--teal);
-  border-bottom: 2px solid var(--teal-light);
-  padding-bottom: 5px;
-  margin-bottom: 15px;
-}
-
-.card {
-  background-color: var(--gray-50);
-  border: 1px solid var(--gray-200);
-  border-radius: 5px;
-  padding: 15px;
-  margin-bottom: 15px;
-  transition: transform 0.2s ease-in-out;
-}
-
-.card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow);
-}
-
-.card h3 {
-  color: var(--navy-light);
-  margin-top: 0;
-  margin-bottom: 10px;
-}
-
-.card p {
-  font-size: 0.95em;
-  line-height: 1.5;
-}
-
-footer {
-  text-align: center;
-  margin-top: 40px;
-  font-size: 0.8em;
-  color: var(--gray-600);
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .container {
-    margin: 10px;
-    padding: 15px;
-  }
-  h1 {
-    font-size: 1.8em;
-  }
-  h2 {
-    font-size: 1.4em;
-  }
-}
-&lt;/style&gt;
+    :root {
+      --navy: #0a1628;
+      --navy-light: #132240;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-light: #14b8a6;
+      --white: #ffffff;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --shadow: 0 2px 8px rgba(0,0,0,0.1);
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      margin: 0; padding: 0;
+      background: var(--gray-50); color: var(--gray-700); line-height: 1.6;
+    }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; color: var(--teal-dark); }
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white); padding: 0 2rem;
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .logo { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.5px; }
+    .logo span { color: var(--teal-light); }
+    nav a {
+      color: var(--gray-200); margin-left: 1.5rem;
+      font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--teal-light); text-decoration: none; }
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #0e2a4a 100%);
+      color: var(--white); padding: 5rem 2rem; text-align: center;
+    }
+    .hero h1 {
+      font-size: 2.8rem; margin: 0 0 1rem;
+      letter-spacing: -1px; font-weight: 800;
+    }
+    .hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto 2rem; color: var(--gray-200); }
+    .hero-cta {
+      display: inline-block; background: var(--teal);
+      color: var(--white); padding: 0.8rem 2rem;
+      border-radius: var(--radius); font-weight: 600;
+      transition: background 0.2s;
+    }
+    .hero-cta:hover { background: var(--teal-dark); text-decoration: none; }
+    .section { padding: 4rem 2rem; max-width: 1200px; margin: 0 auto; }
+    .section-title {
+      font-size: 1.8rem; color: var(--navy); margin: 0 0 0.5rem; font-weight: 700;
+    }
+    .section-subtitle { color: var(--gray-500); margin-bottom: 2.5rem; font-size: 1.05rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem; }
+    .card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 1.8rem; box-shadow: var(--shadow);
+      border-top: 3px solid var(--teal);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+    .card h3 { margin: 0 0 0.8rem; color: var(--navy); font-size: 1.2rem; }
+    .card p { margin: 0 0 1.2rem; font-size: 0.95rem; }
+    .card-link {
+      font-weight: 600; font-size: 0.9rem;
+      display: inline-block; margin-top: 0.3rem;
+    }
+    .pathway { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .pathway-step {
+      background: var(--white); border: 2px solid var(--teal);
+      border-radius: var(--radius); padding: 1rem 1.4rem;
+      font-weight: 600; color: var(--navy);
+      transition: background 0.2s, color 0.2s;
+    }
+    .pathway-step:hover { background: var(--teal); color: var(--white); text-decoration: none; }
+    .pathway-num {
+      display: inline-block; background: var(--teal); color: var(--white);
+      width: 28px; height: 28px; border-radius: 50%;
+      text-align: center; line-height: 28px; font-size: 0.8rem;
+      margin-right: 0.6rem;
+    }
+    footer {
+      background: var(--navy); color: var(--gray-300);
+      padding: 3rem 2rem; text-align: center; font-size: 0.9rem;
+    }
+    footer a { color: var(--teal-light); }
+    .disclaimer {
+      max-width: 700px; margin: 0 auto 1.5rem;
+      padding: 1rem 1.5rem; border-left: 3px solid var(--teal);
+      background: rgba(255,255,255,0.05); border-radius: 0 var(--radius) var(--radius) 0;
+      text-align: left;
+    }
+    footer p { margin: 0.3rem 0; }
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .hero p { font-size: 1rem; }
+      .section { padding: 2.5rem 1.2rem; }
+      .cards { grid-template-columns: 1fr; }
+      .header-inner { flex-direction: column; height: auto; padding: 1rem 0; }
+      nav { margin-top: 0.5rem; }
+      nav a { margin-left: 0.8rem; font-size: 0.85rem; }
+    }
+  &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
-
-  &lt;div class="container"&gt;
-    &lt;h1&gt;Welcome to the Guidewire Learning Hub&lt;/h1&gt;
-
-    &lt;div class="section"&gt;
-      &lt;h2&gt;About Us&lt;/h2&gt;
-      &lt;div class="card"&gt;
-        &lt;h3&gt;Our Mission&lt;/h3&gt;
-        &lt;p&gt;To provide comprehensive and accessible learning resources for all Guidewire enthusiasts. We aim to foster a community of knowledge sharing and skill development.
-        &lt;/p&gt;
-      &lt;/div&gt;
-      &lt;div class="card"&gt;
-        &lt;h3&gt;What We Offer&lt;/h3&gt;
-        &lt;p&gt;Explore our curated collection of tutorials, guides, best practices, and case studies related to the Guidewire platform. From beginner introductions to advanced topics, we have something for everyone.&lt;/p&gt;
-      &lt;/div&gt;
+  &lt;header&gt;
+    &lt;div class="header-inner"&gt;
+      &lt;div class="logo"&gt;Guidewire Learning Hub&lt;/div&gt;
+      &lt;nav&gt;
+        &lt;a href="#curriculum"&gt;Curriculum&lt;/a&gt;
+        &lt;a href="#products"&gt;Products&lt;/a&gt;
+        &lt;a href="#resources"&gt;Resources&lt;/a&gt;
+        &lt;a href="https://education.guidewire.com/" target="_blank" rel="noopener"&gt;Official Docs&lt;/a&gt;
+        &lt;a href="docs/SOURCE_STANDARDS.md"&gt;Standards&lt;/a&gt;
+      &lt;/nav&gt;
     &lt;/div&gt;
-
-    &lt;div class="section"&gt;
-      &lt;h2&gt;Featured Resources&lt;/h2&gt;
-      &lt;div class="card"&gt;
-        &lt;h3&gt;Getting Started with PolicyCenter&lt;/h3&gt;
-        &lt;p&gt;A step-by-step guide for new users to navigate and configure Guidewire PolicyCenter effectively.&lt;/p&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;section class="hero"&gt;
+      &lt;h1&gt;Master Guidewire with Confidence&lt;/h1&gt;
+      &lt;p&gt;An independent, community-driven learning hub covering PolicyCenter, ClaimCenter, BillingCenter, and Quality Engineering — from insurance fundamentals to advanced testing strategies.&lt;/p&gt;
+      &lt;a href="#curriculum" class="hero-cta"&gt;Explore the Curriculum&lt;/a&gt;
+    &lt;/section&gt;
+    &lt;section class="section" id="pathway"&gt;
+      &lt;h2 class="section-title"&gt;Learning Pathway&lt;/h2&gt;
+      &lt;p class="section-subtitle"&gt;Follow the structured sequence from foundational knowledge to advanced engineering practices.&lt;/p&gt;
+      &lt;div class="pathway"&gt;
+        &lt;a href="docs/curriculum/01-insurance-domain-foundations.md" class="pathway-step"&gt;&lt;span class="pathway-num"&gt;1&lt;/span&gt; Insurance Domain Foundations&lt;/a&gt;
+        &lt;a href="docs/curriculum/02-policycenter-core-concepts.md" class="pathway-step"&gt;&lt;span class="pathway-num"&gt;2&lt;/span&gt; PolicyCenter Core&lt;/a&gt;
+        &lt;a href="docs/curriculum/03-claimcenter-basics.md" class="pathway-step"&gt;&lt;span class="pathway-num"&gt;3&lt;/span&gt; ClaimCenter Basics&lt;/a&gt;
+        &lt;a href="docs/curriculum/04-billingcenter-foundations.md" class="pathway-step"&gt;&lt;span class="pathway-num"&gt;4&lt;/span&gt; BillingCenter Foundations&lt;/a&gt;
+        &lt;a href="docs/curriculum/05-gosuite-integration.md" class="pathway-step"&gt;&lt;span class="pathway-num"&gt;5&lt;/span&gt; Gosuite Integration&lt;/a&gt;
+        &lt;a href="docs/curriculum/06-quality-engineering-foundations.md" class="pathway-step"&gt;&lt;span class="pathway-num"&gt;6&lt;/span&gt; Quality Engineering&lt;/a&gt;
       &lt;/div&gt;
-      &lt;div class="card"&gt;
-        &lt;h3&gt;Advanced ClaimCenter Integrations&lt;/h3&gt;
-        &lt;p&gt;Dive deep into integrating ClaimCenter with external systems for streamlined claims processing.&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;section class="section" id="curriculum"&gt;
+      &lt;h2 class="section-title"&gt;Curriculum Modules&lt;/h2&gt;
+      &lt;p class="section-subtitle"&gt;Deep-dive into each product area with focused learning materials.&lt;/p&gt;
+      &lt;div class="cards"&gt;
+        &lt;article class="card"&gt;
+          &lt;h3&gt;01 — Insurance Domain Foundations&lt;/h3&gt;
+          &lt;p&gt;Core insurance concepts: policy lifecycle, coverage types, ratings, underwriting principles, and claims management. The essential domain vocabulary every Guidewire practitioner needs.&lt;/p&gt;
+          &lt;a href="docs/curriculum/01-insurance-domain-foundations.md" class="card-link"&gt;Read Module →&lt;/a&gt;
+        &lt;/article&gt;
+        &lt;article class="card"&gt;
+          &lt;h3&gt;02 — PolicyCenter Core Concepts&lt;/h3&gt;
+          &lt;p&gt;Policy administration deep dive: rate plans, rating engines, policy forms, endorsements, cancellations, and renewals within PolicyCenter applications.&lt;/p&gt;
+          &lt;a href="docs/curriculum/02-policycenter-core-concepts.md" class="card-link"&gt;Read Module →&lt;/a&gt;
+        &lt;/article&gt;
+        &lt;article class="card"&gt;
+          &lt;h3&gt;03 — ClaimCenter Basics&lt;/h3&gt;
+          &lt;p&gt;Claims handling fundamentals: claim creation, reserving, allocation, settlement workflows, fraud detection flags, and claims analytics.&lt;/p&gt;
+          &lt;a href="docs/curriculum/03-claimcenter-basics.md" class="card-link"&gt;Read Module →&lt;/a&gt;
+        &lt;/article&gt;
+        &lt;article class="card"&gt;
+          &lt;h3&gt;04 — BillingCenter Foundations&lt;/h3&gt;
+          &lt;p&gt;Billing and payment processes: invoices, payment applications, statements, dunning, premium adjustments, and billing report generation.&lt;/p&gt;
+          &lt;a href="docs/curriculum/04-billingcenter-foundations.md" class="card-link"&gt;Read Module →&lt;/a&gt;
+        &lt;/article&gt;
+        &lt;article class="card"&gt;
+          &lt;h3&gt;05 — Gosuite Integration&lt;/h3&gt;
+          &lt;p&gt;Connecting PolicyCenter, ClaimCenter, and BillingCenter through Gosuite: message bus, workflows, cross-product data flow, and integration patterns.&lt;/p&gt;
+          &lt;a href="docs/curriculum/05-gosuite-integration.md" class="card-link"&gt;Read Module →&lt;/a&gt;
+        &lt;/article&gt;
+        &lt;article class="card"&gt;
+          &lt;h3&gt;06 — Quality Engineering Foundations&lt;/h3&gt;
+          &lt;p&gt;Testing strategies for Guidewire applications: unit testing, integration testing, regression suites, automation frameworks, and quality gates.&lt;/p&gt;
+          &lt;a href="docs/curriculum/06-quality-engineering-foundations.md" class="card-link"&gt;Read Module →&lt;/a&gt;
+        &lt;/article&gt;
       &lt;/div&gt;
-      &lt;div class="card"&gt;
-        &lt;h3&gt;Best Practices for Guidewire Data Migration&lt;/h3&gt;
-        &lt;p&gt;Learn essential strategies and techniques for a successful Guidewire data migration project.&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;section class="section" id="products" style="background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);"&gt;
+      &lt;h2 class="section-title"&gt;Product Areas&lt;/h2&gt;
+      &lt;p class="section-subtitle"&gt;Explore the Guidewire Cloud Suite products covered in this learning hub.&lt;/p&gt;
+      &lt;div class="cards"&gt;
+        &lt;article class="card"&gt;
+          &lt;h3&gt;PolicyCenter&lt;/h3&gt;
+          &lt;p&gt;Property &amp;amp; casualty policy administration. Manage the full policy lifecycle from quote issuance through endorsement to renewal and cancellation.&lt;/p&gt;
+          &lt;a href="docs/curriculum/02-policycenter-core-concepts.md" class="card-link"&gt;Learn More →&lt;/a&gt;
+        &lt;/article&gt;
+        &lt;article class="card"&gt;
+          &lt;h3&gt;ClaimCenter&lt;/h3&gt;
+          &lt;p&gt;End-to-end claims management. Handle claim intake, assessment, adjustment, settlement, and recovery across the claims lifecycle.&lt;/p&gt;
+          &lt;a href="docs/curriculum/03-claimcenter-basics.md" class="card-link"&gt;Learn More →&lt;/a&gt;
+        &lt;/article&gt;
+        &lt;article class="card"&gt;
+          &lt;h3&gt;BillingCenter&lt;/h3&gt;
+          &lt;p&gt;Premium billing and collection engine. Automate invoice generation, payment processing, and financial reconciliation.&lt;/p&gt;
+          &lt;a href="docs/curriculum/04-billingcenter-foundations.md" class="card-link"&gt;Learn More →&lt;/a&gt;
+        &lt;/article&gt;
+        &lt;article class="card"&gt;
+          &lt;h3&gt;Quality Engineering&lt;/h3&gt;
+          &lt;p&gt;Ensuring release quality through systematic testing. Learn about QE practices tailored to Guidewire implementations.&lt;/p&gt;
+          &lt;a href="docs/curriculum/06-quality-engineering-foundations.md" class="card-link"&gt;Learn More →&lt;/a&gt;
+        &lt;/article&gt;
       &lt;/div&gt;
-    &lt;/div&gt;  /
-
-    &lt;div class="section"&gt;
-      &lt;h2&gt;Community&lt;/h2&gt;
-      &lt;div class="card"&gt;
-        &lt;h3&gt;Join the Discussion&lt;/h3&gt;
-        &lt;p&gt;Engage with fellow Guidewire professionals on our forum. Share your insights, ask questions, and collaborate on solutions.&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;section class="section" id="resources"&gt;
+      &lt;h2 class="section-title"&gt;Resources &amp;amp; Governance&lt;/h2&gt;
+      &lt;p class="section-subtitle"&gt;Official documentation, certification guides, and project standards.&lt;/p&gt;
+      &lt;div class="cards"&gt;
+        &lt;article class="card"&gt;
+          &lt;h3&gt;Official Guidewire Education&lt;/h3&gt;
+          &lt;p&gt;Access Guidewire's official training portal for courses, documentation, and learning paths aligned with the Cloud Suite.&lt;/p&gt;
+          &lt;a href="https://education.guidewire.com/" target="_blank" rel="noopener" class="card-link"&gt;education.guidewire.com →&lt;/a&gt;
+        &lt;/article&gt;
+        &lt;article class="card"&gt;
+          &lt;h3&gt;Developer Resources &amp;amp; Certification&lt;/h3&gt;
+          &lt;p&gt;Guidewire developer resources including API docs, certification-for-developers information, SDK references, and getting-started guides.&lt;/p&gt;
+          &lt;a href="https://www.guidewire.com/developers/developer-resources/certification-for-developers" target="_blank" rel="noopener" class="card-link"&gt;Certification &amp;amp; Resources →&lt;/a&gt;
+        &lt;/article&gt;
+        &lt;article class="card"&gt;
+          &lt;h3&gt;Source Accuracy &amp;amp; Governance&lt;/h3&gt;
+          &lt;p&gt;Learn about this project's standards for source accuracy, content governance, versioning, and contribution guidelines.&lt;/p&gt;
+          &lt;a href="docs/SOURCE_STANDARDS.md" class="card-link"&gt;Read Standards →&lt;/a&gt;
+        &lt;/article&gt;
       &lt;/div&gt;
-    &lt;/div&gt;
-
-  &lt;/div&gt;
-
+    &lt;/section&gt;
+  &lt;/main&gt;
   &lt;footer&gt;
-    &lt;p&gt;&amp;copy; 2023 Guidewire Learning Hub. All rights reserved.&lt;/p&gt;
+    &lt;div class="disclaimer"&gt;
+      &lt;p&gt;&lt;strong&gt;Disclaimer:&lt;/strong&gt; The Guidewire Learning Hub is an independent educational initiative. This site is not affiliated with, endorsed by, or officially associated with Guidewire Systems, Inc. or any of its subsidiaries. All trademarks, product names, and certifications belong to their respective owners. No official Guidewire certification is issued through this platform.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p&gt;&amp;amp;copy; 2026 Guidewire Learning Hub — Independent Educational Initiative&lt;/p&gt;
+    &lt;p&gt;&lt;a href="docs/SOURCE_STANDARDS.md"&gt;Source Standards&lt;/a&gt; · &lt;a href="https://education.guidewire.com/" target="_blank" rel="noopener"&gt;Official Education&lt;/a&gt; · &lt;a href="https://www.guidewire.com/developers/developer-resources/certification-for-developers" target="_blank" rel="noopener"&gt;Developer Resources&lt;/a&gt;&lt;/p&gt;
   &lt;/footer&gt;
-
 &lt;/body&gt;
 &lt;/html&gt;
