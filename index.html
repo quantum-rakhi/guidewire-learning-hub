@@ -1,0 +1,663 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Guidewire Learning Hub&lt;/title&gt;
+  &lt;style&gt;
+    :root {
+      --navy: #0a1628;
+      --navy-light: #132240;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-light: #14b8a6;
+      --white: #ffffff;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+      --shadow-lg: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+      --radius: 8px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--gray-700);
+      background: var(--gray-50);
+      line-height: 1.6;
+    }
+
+    /* ===== LAYOUT ===== */
+    .page-wrapper { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 272px;
+      background: var(--navy);
+      color: var(--white);
+      padding: 0;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      overflow-y: auto;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+    }
+    .main-content {
+      flex: 1;
+      margin-left: 272px;
+      min-width: 0;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar-brand {
+      padding: 28px 24px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .sidebar-brand h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--white);
+    }
+    .sidebar-brand p {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+    }
+    .sidebar-nav { padding: 16px 0; flex: 1; }
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 24px;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.15s, background 0.15s;
+    }
+    .sidebar-nav a:hover,
+    .sidebar-nav a.active {
+      color: var(--white);
+      background: var(--navy-light);
+    }
+    .sidebar-nav a.active { border-left: 3px solid var(--teal); }
+    .sidebar-nav .nav-icon { font-size: 1rem; width: 20px; text-align: center; }
+    .sidebar-section-title {
+      padding: 18px 24px 6px;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.3);
+      font-weight: 600;
+    }
+
+    /* ===== HEADER ===== */
+    .top-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0 40px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .top-header .brand-text {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--navy);
+    }
+    .top-header .brand-text span { color: var(--teal); }
+    .top-header nav { display: flex; gap: 24px; }
+    .top-header nav a {
+      color: var(--gray-600);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .top-header nav a:hover { color: var(--teal); }
+
+    /* ===== SECTIONS ===== */
+    .section { padding: 48px 40px; }
+    .section-alt { background: var(--white); border-top: 1px solid var(--gray-200); }
+    .section-dark { background: var(--navy); color: var(--white); }
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .section-dark .section-title { color: var(--white); }
+    .section-subtitle {
+      font-size: 1rem;
+      color: var(--gray-500);
+      margin-bottom: 32px;
+      max-width: 640px;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #0f2a4a 100%);
+      color: var(--white);
+      padding: 80px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -50%; right: -20%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(13,148,136,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero h2 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero h2 span { color: var(--teal-light); }
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 560px;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--teal);
+      color: var(--white);
+      padding: 12px 28px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-btn:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+    /* ===== METRICS ===== */
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; margin-top: 16px; }
+    .metric-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .metric-card .number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--teal);
+    }
+    .metric-card .label {
+      font-size: 0.8rem;
+      color: var(--gray-500);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* ===== PATHWAY SEQUENCE ===== */
+    .pathway-seq { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; }
+    .pathway-step {
+      flex: 1;
+      min-width: 200px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      padding: 24px;
+      position: relative;
+    }
+    .pathway-step .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px; height: 32px;
+      background: var(--teal);
+      color: var(--white);
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+    .pathway-step h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
+    .pathway-step p { font-size: 0.8rem; color: rgba(255,255,255,0.55); }
+
+    /* ===== CARDS GRID ===== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 16px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      transition: box-shadow 0.2s, transform 0.15s;
+    }
+    .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+    .card .card-icon {
+      width: 44px; height: 44px;
+      background: rgba(13,148,136,0.1);
+      color: var(--teal);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+    }
+    .card h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .card p { font-size: 0.85rem; color: var(--gray-500); line-height: 1.6; }
+    .card .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-top: 12px;
+    }
+    .tag-curriculum { background: rgba(13,148,136,0.1); color: var(--teal-dark); }
+    .tag-practice { background: rgba(99,102,241,0.1); color: #4f46e5; }
+
+    /* ===== QUIZ ===== */
+    .quiz-container {
+      max-width: 600px;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-top: 16px;
+    }
+    .quiz-container h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .quiz-container .quiz-desc {
+      font-size: 0.85rem;
+      color: var(--gray-500);
+      margin-bottom: 20px;
+    }
+    .quiz-container .question {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--gray-800);
+      margin-bottom: 16px;
+    }
+    .quiz-container label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--gray-200);
+      border-radius: 6px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .quiz-container label:hover { border-color: var(--teal); background: rgba(13,148,136,0.03); }
+    .quiz-container input[type="radio"] { margin-top: 2px; accent-color: var(--teal); }
+    .quiz-submit {
+      margin-top: 16px;
+      background: var(--teal);
+      color: var(--white);
+      border: none;
+      padding: 10px 24px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .quiz-submit:hover { background: var(--teal-dark); }
+    .quiz-feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      display: none;
+    }
+    .quiz-feedback.correct { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .quiz-feedback.incorrect { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+    /* ===== GOVERNANCE ===== */
+    .governance {
+      background: var(--gray-100);
+      border-top: 1px solid var(--gray-200);
+      padding: 28px 40px;
+      font-size: 0.8rem;
+      color: var(--gray-500);
+      line-height: 1.7;
+    }
+    .governance strong { color: var(--gray-700); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.5);
+      padding: 40px;
+      font-size: 0.8rem;
+    }
+    footer .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    footer h4 { color: var(--white); font-size: 0.85rem; margin-bottom: 12px; }
+    footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+    footer a:hover { color: var(--teal-light); }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 6px; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: 24px;
+      padding-top: 20px;
+      text-align: center;
+    }
+
+    /* ===== MOBILE ===== */
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--navy);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 8px;
+    }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); transition: transform 0.25s ease; }
+      .sidebar.open { transform: translateX(0); }
+      .main-content { margin-left: 0; }
+      .mobile-toggle { display: block; }
+      .hero { padding: 48px 20px; }
+      .hero h2 { font-size: 1.6rem; }
+      .section { padding: 32px 20px; }
+      .top-header { padding: 0 20px; }
+      .top-header nav { display: none; }
+      .pathway-seq { flex-direction: column; }
+      .metrics { grid-template-columns: 1fr 1fr; }
+      footer { padding: 32px 20px; }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="page-wrapper"&gt;
+
+  &lt;!-- SIDEBAR --&gt;
+  &lt;aside class="sidebar" id="sidebar"&gt;
+    &lt;div class="sidebar-brand"&gt;
+      &lt;h1&gt;Guidewire Learning Hub&lt;/h1&gt;
+      &lt;p&gt;Enterprise Training Portal&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;nav class="sidebar-nav"&gt;
+      &lt;a href="index.html" class="active"&gt;&lt;span class="nav-icon"&gt;🏠&lt;/span&gt; Home&lt;/a&gt;
+      &lt;a href="#pathways"&gt;&lt;span class="nav-icon"&gt;🗺️&lt;/span&gt; Pathways&lt;/a&gt;
+      &lt;a href="#curriculum"&gt;&lt;span class="nav-icon"&gt;📚&lt;/span&gt; Curriculum&lt;/a&gt;
+      &lt;a href="#practice"&gt;&lt;span class="nav-icon"&gt;🛠️&lt;/span&gt; Practice&lt;/a&gt;
+      &lt;a href="#quiz"&gt;&lt;span class="nav-icon"&gt;❓&lt;/span&gt; Knowledge Check&lt;/a&gt;
+      &lt;div class="sidebar-section-title"&gt;Resources&lt;/div&gt;
+      &lt;a href="docs/README.md"&gt;&lt;span class="nav-icon"&gt;📄&lt;/span&gt; Documentation&lt;/a&gt;
+      &lt;a href="https://github.com/quantum-rakhi/guidewire-learning-hub"&gt;&lt;span class="nav-icon"&gt;⚙️&lt;/span&gt; GitHub Repo&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/aside&gt;
+
+  &lt;!-- MAIN CONTENT --&gt;
+  &lt;div class="main-content"&gt;
+
+    &lt;!-- TOP HEADER --&gt;
+    &lt;header class="top-header"&gt;
+      &lt;div style="display:flex;align-items:center;gap:12px;"&gt;
+        &lt;button class="mobile-toggle" id="menuToggle" aria-label="Toggle navigation"&gt;☰&lt;/button&gt;
+        &lt;span class="brand-text"&gt;Guidewire&lt;span&gt; Learning Hub&lt;/span&gt;&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;nav&gt;
+        &lt;a href="#pathways"&gt;Pathways&lt;/a&gt;
+        &lt;a href="#curriculum"&gt;Curriculum&lt;/a&gt;
+        &lt;a href="#practice"&gt;Practice&lt;/a&gt;
+        &lt;a href="#quiz"&gt;Quiz&lt;/a&gt;
+      &lt;/nav&gt;
+    &lt;/header&gt;
+
+    &lt;!-- HERO --&gt;
+    &lt;section class="hero"&gt;
+      &lt;h2&gt;Build Guidewire expertise.&lt;br&gt;&lt;span&gt;Advance with confidence.&lt;/span&gt;&lt;/h2&gt;
+      &lt;p&gt;A structured learning experience for Guidewire Cloud Platform professionals — from insurance foundations through real-world implementation practices.&lt;/p&gt;
+      &lt;a href="#pathways" class="cta-btn"&gt;Explore Learning Pathways ↓&lt;/a&gt;
+    &lt;/section&gt;
+
+    &lt;!-- METRICS --&gt;
+    &lt;section class="section section-alt"&gt;
+      &lt;h2 class="section-title"&gt;Platform Overview&lt;/h2&gt;
+      &lt;p class="section-subtitle"&gt;Framework scope for Guidewire Cloud Platform learning:&lt;/p&gt;
+      &lt;div class="metrics"&gt;
+        &lt;div class="metric-card"&gt;
+          &lt;div class="number"&gt;3&lt;/div&gt;
+          &lt;div class="label"&gt;Product Domains&lt;br&gt;PolicyCenter • BillingCenter • ClaimCenter&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="metric-card"&gt;
+          &lt;div class="number"&gt;4&lt;/div&gt;
+          &lt;div class="label"&gt;Learning Stages&lt;br&gt;Foundations → Essentials → Specialization → Delivery&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="metric-card"&gt;
+          &lt;div class="number"&gt;3&lt;/div&gt;
+          &lt;div class="label"&gt;Curriculum Modules&lt;br&gt;Core courses for every learner&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="metric-card"&gt;
+          &lt;div class="number"&gt;3&lt;/div&gt;
+          &lt;div class="label"&gt;Practice Exercises&lt;br&gt;Hands-on business scenarios&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- LEARNING PATHWAY SEQUENCE --&gt;
+    &lt;section class="section section-dark" id="pathways"&gt;
+      &lt;h2 class="section-title"&gt;Learning Pathway Sequence&lt;/h2&gt;
+      &lt;p class="section-subtitle"&gt;A progressive sequence from foundational concepts to real-world delivery:&lt;/p&gt;
+      &lt;div class="pathway-seq"&gt;
+        &lt;div class="pathway-step"&gt;
+          &lt;div class="step-num"&gt;1&lt;/div&gt;
+          &lt;h4&gt;Insurance Foundations&lt;/h4&gt;
+          &lt;p&gt;Core concepts in property &amp;amp; casualty insurance, industry terminology, and business processes.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="pathway-step"&gt;
+          &lt;div class="step-num"&gt;2&lt;/div&gt;
+          &lt;h4&gt;Platform Essentials&lt;/h4&gt;
+          &lt;p&gt;Guidewire Cloud Platform architecture, configuration model, and development tools overview.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="pathway-step"&gt;
+          &lt;div class="step-num"&gt;3&lt;/div&gt;
+          &lt;h4&gt;Product Specialization&lt;/h4&gt;
+          &lt;p&gt;Deep dive into PolicyCenter, BillingCenter, or ClaimCenter configuration and customization.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="pathway-step"&gt;
+          &lt;div class="step-num"&gt;4&lt;/div&gt;
+          &lt;h4&gt;Implementation &amp;amp; Delivery&lt;/h4&gt;
+          &lt;p&gt;Real-world deployment practices, integration patterns, quality assurance, and release management.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- CURRICULUM CARDS --&gt;
+    &lt;section class="section" id="curriculum"&gt;
+      &lt;h2 class="section-title"&gt;Curriculum&lt;/h2&gt;
+      &lt;p class="section-subtitle"&gt;Structured courses covering the Guidewire ecosystem:&lt;/p&gt;
+      &lt;div class="cards-grid"&gt;
+        &lt;div class="card"&gt;
+          &lt;div class="card-icon"&gt;📖&lt;/div&gt;
+          &lt;h3&gt;Insurance Foundations&lt;/h3&gt;
+          &lt;p&gt;Understand the P&amp;amp;C insurance landscape — policy lifecycle, ratings, endorsements, and the business context that shapes every Guidewire implementation.&lt;/p&gt;
+          &lt;span class="tag tag-curriculum"&gt;Foundation&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="card"&gt;
+          &lt;div class="card-icon"&gt;🏗️&lt;/div&gt;
+          &lt;h3&gt;Guidewire Platform Architecture&lt;/h3&gt;
+          &lt;p&gt;Explore the Cloud Platform framework, Studio IDE, data model, configuration files (XML),GWYNN, and the relationship between the three core products.&lt;/p&gt;
+          &lt;span class="tag tag-curriculum"&gt;Core&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="card"&gt;
+          &lt;div class="card-icon"&gt;📋&lt;/div&gt;
+          &lt;h3&gt;PolicyCenter&lt;/h3&gt;
+          &lt;p&gt;Master the quote-to-bind lifecycle, policy administration workflows, rating engines, and underwriting rules within PolicyCenter.&lt;/p&gt;
+          &lt;span class="tag tag-curriculum"&gt;Product&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- PRACTICE CARDS --&gt;
+    &lt;section class="section section-alt" id="practice"&gt;
+      &lt;h2 class="section-title"&gt;Practice &amp;amp; Exercises&lt;/h2&gt;
+      &lt;p class="section-subtitle"&gt;Hands-on scenarios to reinforce learning:&lt;/p&gt;
+      &lt;div class="cards-grid"&gt;
+        &lt;div class="card"&gt;
+          &lt;div class="card-icon"&gt;🔄&lt;/div&gt;
+          &lt;h3&gt;Business Process Walkthroughs&lt;/h3&gt;
+          &lt;p&gt;Step-by-step walkthroughs of real insurance business processes — new business, endorsements, renewals, and cancellations.&lt;/p&gt;
+          &lt;span class="tag tag-practice"&gt;Practice&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="card"&gt;
+          &lt;div class="card-icon"&gt;⚙️&lt;/div&gt;
+          &lt;h3&gt;Configuration &amp;amp; Integration&lt;/h3&gt;
+          &lt;p&gt;Hands-on exercises in configuring entities, workflows, and integrations using the Guidewire Cloud Platform tools and APIs.&lt;/p&gt;
+          &lt;span class="tag tag-practice"&gt;Practice&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="card"&gt;
+          &lt;div class="card-icon"&gt;✅&lt;/div&gt;
+          &lt;h3&gt;Quality Engineering&lt;/h3&gt;
+          &lt;p&gt;Testing strategies for Guidewire implementations — unit testing with AssertThat, UFT, and end-to-end validation approaches.&lt;/p&gt;
+          &lt;span class="tag tag-practice"&gt;Practice&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- QUIZ --&gt;
+    &lt;section class="section" id="quiz"&gt;
+      &lt;h2 class="section-title"&gt;Knowledge Check&lt;/h2&gt;
+      &lt;p class="section-subtitle"&gt;Test your understanding with this quick quiz:&lt;/p&gt;
+      &lt;div class="quiz-container"&gt;
+        &lt;h3&gt;Underwriting Essentials&lt;/h3&gt;
+        &lt;p class="quiz-desc"&gt;One question — select the best answer.&lt;/p&gt;
+        &lt;p class="question"&gt;In the PolicyCenter quote-to-bind lifecycle, what typically occurs during the Underwriting stage?&lt;/p&gt;
+        &lt;form id="quizForm"&gt;
+          &lt;label&gt;&lt;input type="radio" name="quiz" value="a"&gt; The premium is automatically charged to the customer's credit card.&lt;/label&gt;
+          &lt;label&gt;&lt;input type="radio" name="quiz" value="b"&gt; The risk is evaluated against underwriting rules and a decision (accept, modify, or decline) is made.&lt;/label&gt;
+          &lt;label&gt;&lt;input type="radio" name="quiz" value="c"&gt; The policy is exported to the billing system for invoice generation.&lt;/label&gt;
+          &lt;label&gt;&lt;input type="radio" name="quiz" value="d"&gt; The policy holder submits a claim for a recent incident.&lt;/label&gt;
+          &lt;button type="button" class="quiz-submit" id="submitQuiz"&gt;Check Answer&lt;/button&gt;
+        &lt;/form&gt;
+        &lt;div class="quiz-feedback" id="quizFeedback"&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- GOVERNANCE NOTE --&gt;
+    &lt;section class="section section-alt"&gt;
+      &lt;div class="card" style="border-left:4px solid var(--teal);"&gt;
+        &lt;h3 style="margin-bottom:8px;"&gt;⚖️ Governance &amp;amp; Disclaimer&lt;/h3&gt;
+        &lt;p style="font-size:0.875rem;color:var(--gray-600);line-height:1.7;"&gt;
+          This is an independent educational initiative and is &lt;strong&gt;not an official Guidewire portal, product, or certification program.&lt;/strong&gt;
+          All content is provided for learning purposes only and does not represent, endorse, or affiliate with Guidewire Systems, Inc.
+          Trademarked product names belong to their respective owners. For official Guidewire resources, visit &lt;a href="https://www.guidewire.com"&gt;guidewire.com&lt;/a&gt;.
+        &lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- FOOTER --&gt;
+    &lt;footer&gt;
+      &lt;div class="footer-inner"&gt;
+        &lt;div&gt;
+          &lt;h4&gt;Guidewire Learning Hub&lt;/h4&gt;
+          &lt;p&gt;Independent educational resource for Guidewire Cloud Platform learners.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;h4&gt;Navigation&lt;/h4&gt;
+          &lt;ul&gt;
+            &lt;li&gt;&lt;a href="#pathways"&gt;Pathways&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#curriculum"&gt;Curriculum&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#practice"&gt;Practice&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#quiz"&gt;Knowledge Check&lt;/a&gt;&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;h4&gt;Resources&lt;/h4&gt;
+          &lt;ul&gt;
+            &lt;li&gt;&lt;a href="docs/README.md"&gt;Documentation&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://github.com/quantum-rakhi/guidewire-learning-hub"&gt;GitHub Repository&lt;/a&gt;&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="footer-bottom"&gt;
+        &lt;p&gt;&amp;copy; 2026 Guidewire Learning Hub — Independent Educational Initiative&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/footer&gt;
+
+  &lt;/div&gt;&lt;!-- /main-content --&gt;
+&lt;/div&gt;&lt;!-- /page-wrapper --&gt;
+
+&lt;script&gt;
+  // Mobile sidebar toggle
+  document.getElementById('menuToggle').addEventListener('click', function() {
+    document.getElementById('sidebar').classList.toggle('open');
+  });
+
+  // Close sidebar when clicking a link on mobile
+  document.querySelectorAll('.sidebar-nav a').forEach(function(link) {
+    link.addEventListener('click', function() {
+ if (window.innerWidth &lt;= 768) {
+        document.getElementById('sidebar').classList.remove('open');
+      }
+    });
+  });
+
+  // Quiz logic
+  document.getElementById('submitQuiz').addEventListener('click', function() {
+    var form = document.getElementById('quizForm');
+    var selected = form.querySelector('input[name="quiz"]:checked');
+    var feedback = document.getElementById('quizFeedback');
+
+    if (!selected) {
+      feedback.className = 'quiz-feedback incorrect';
+      feedback.style.display = 'block';
+      feedback.textContent = 'Please select an answer before checking.';
+      return;
+    }
+
+    if (selected.value === 'b') {
+      feedback.className = 'quiz-feedback correct';
+      feedback.style.display = 'block';
+      feedback.textContent = '✅ Correct! Underwriting evaluates the risk against predefined rules and issues an accept, modify, or decline decision.';
+    } else {
+      feedback.className = 'quiz-feedback incorrect';
+      feedback.style.display = 'block';
+      feedback.textContent = '❌ Not quite. The underwriting stage is where the risk is evaluated against underwriting rules and a decision (accept, modify, or decline) is made.';
+    }
+  });
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
